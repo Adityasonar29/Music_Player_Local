@@ -10,7 +10,7 @@ REM Project root (one level up from bin)
 set PROJECT_ROOT=%SCRIPT_DIR%..
 
 REM Main CLI script
-set CLI_SCRIPT=%PROJECT_ROOT%\music_cli.py
+set CLI_SCRIPT=%PROJECT_ROOT%\music_server_files\music_cli.py
 
 REM Virtual environment location
 set VENV_DIR=%PROJECT_ROOT%\.venv

@@ -13,7 +13,12 @@ import sys
 import threading
 import time
 import json
-from flask import Flask, jsonify, request
+
+# Setup paths to import your local files
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from dotenv import dotenv_values
+env_vars = dotenv_values(os.path.join(os.path.dirname(__file__), "..", ".env"))
 from flask_cors import CORS
 from collections import deque
 from pathlib import Path
@@ -22,15 +27,15 @@ import sqlite3
 import pickle
 from flask_socketio import SocketIO, emit
 from flask_cors import cross_origin
-from flask import send_from_directory, send_file
+from flask import Flask, jsonify, request, send_from_directory, send_file
 
 # Add project root to path
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__))))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 
 
 from dotenv import dotenv_values
-env_vars = dotenv_values(".env")
+env_vars = dotenv_values(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
 try:
     import vlc
@@ -47,8 +52,15 @@ from util.open_web import open
 last_alive = time.time()
 HEARTBEAT_TIMEOUT = 5  # seconds
 
+# Get project root directory (Music_Player_Local)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-DB_PATH = env_vars.get("DB_PATH")
+# Build DB_PATH relative to project root
+db_path_relative = env_vars.get('DB_PATH', 'data_base/musicplayer.db')
+DB_PATH = os.path.join(PROJECT_ROOT, db_path_relative)
+
+if not DB_PATH:
+    raise ValueError("DB_PATH not set in .env file, Or not correctly loaded.")
 # ==============================================================================
 # MUSIC PLAYER ENGINE
 # ==============================================================================

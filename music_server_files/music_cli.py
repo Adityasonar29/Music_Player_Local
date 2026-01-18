@@ -9,15 +9,14 @@ import sys
 import os
 import json
 import requests
-import time       # <-- ADD THIS
+import time     
 import subprocess
 
 
 # Setup paths to import your local files
-sys.path.append(os.path.dirname(os.path.abspath(__file__))) 
-
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dotenv import dotenv_values
-env_vars = dotenv_values(".env")
+env_vars = dotenv_values(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
 
 try:
@@ -32,8 +31,7 @@ try:
     SERVER_URL = client.MUSIC_SERVER_URL
 except AttributeError:
     # Fallback in case MUSIC_SERVER_URL isn't explicitly exposed in ply_yt_2
-    SERVER_URL = env_vars.get("MUSIC_SERVER_URL")
-    print(SERVER_URL)  # debug 
+    SERVER_URL = env_vars.get("MUSIC_SERVER_URL") 
 
 # Main App and Sub-Apps
 app = typer.Typer(help="Jarvis Music Player Ultimate CLI", add_completion=False)
@@ -467,7 +465,7 @@ def start_server_in_background(show_display=True):
     rprint(f"[bold yellow]Starting server...[/bold yellow] (Running: [cyan]python {os.path.basename(script_path)}[/cyan])")
     
     # 2. Prepare environment variables
-    env_vars = dotenv_values(r".env")
+    env_vars = dotenv_values(os.path.join(os.path.dirname(script_path), "..", ".env"))
     
     # Create a copy of the current environment and update with .env values
     env = os.environ.copy()
@@ -486,6 +484,7 @@ def start_server_in_background(show_display=True):
         
         server_process = subprocess.Popen(
             [sys.executable, script_path],
+            cwd=os.path.dirname(os.path.dirname(script_path)),
             creationflags=subprocess.CREATE_NO_WINDOW,
             close_fds=True,
             stdout=subprocess.DEVNULL,
@@ -508,9 +507,9 @@ def start_server_in_background(show_display=True):
         f.write(str(server_process.pid))
 
     # 4. Wait for the server to become available
-    time.sleep(2)  # Initial wait for Flask to boot
+    time.sleep(5)  # Initial wait for Flask to boot
     
-    if server_check(SERVER_URL, attempts=5, delay=0.5):
+    if server_check(SERVER_URL, attempts=10, delay=1.0):
         rprint("[bold green]✓ Server is running. Executing command...[/bold green]")
         return True
     else:

@@ -1,0 +1,8 @@
+LICENSE
+README.md
+setup.py
+moduler_musicplayer.egg-info/PKG-INFO
+moduler_musicplayer.egg-info/SOURCES.txt
+moduler_musicplayer.egg-info/dependency_links.txt
+moduler_musicplayer.egg-info/entry_points.txt
+moduler_musicplayer.egg-info/top_level.txt

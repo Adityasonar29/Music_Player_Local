@@ -26,9 +26,15 @@ IF %ERRORLEVEL% NEQ 0 (
     echo ❌ Failed to activate virtual environment
     exit /b 1
 )
+echo ✅ Virtual environment activated
 
 
 REM ------------------------------------------
 REM Run launcher and pass arguments
 REM ------------------------------------------
 python "%CLI_SCRIPT%" %*
+IF %ERRORLEVEL% NEQ 0 (
+    echo ❌ Launcher script failed
+    exit /b 1
+)
+echo ✅ Launcher script completed successfully

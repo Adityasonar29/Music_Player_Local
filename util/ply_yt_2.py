@@ -39,23 +39,28 @@ from pathlib import Path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__))))
 
 from dotenv import dotenv_values
-env_vars = dotenv_values(".env")
+
+# Get project root directory (Music_Player_Local)
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+# Load environment variables
+env_vars = dotenv_values(os.path.join(str(_PROJECT_ROOT), ".env"))
 
 # Server configuration
 MUSIC_SERVER_URL = env_vars.get("MUSIC_SERVER_URL")
 
 # Paths
-_PROJECT_ROOT = Path(__file__).resolve().parent
-print("THE PROJECT ROOT:", _PROJECT_ROOT)
+# _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 _DEFAULT_DOWNLOAD_ROOT = _PROJECT_ROOT / 'data' / 'downloads' / 'music'
 AUDIO_DOWNLOAD_DIR = str(_DEFAULT_DOWNLOAD_ROOT / 'audio')
 VIDEO_DOWNLOAD_DIR = str(_DEFAULT_DOWNLOAD_ROOT / 'video')
 
 os.makedirs(AUDIO_DOWNLOAD_DIR, exist_ok=True)
 os.makedirs(VIDEO_DOWNLOAD_DIR, exist_ok=True)
- 
 
-DB_PATH = env_vars.get("DB_PATH")
+# Build DB_PATH relative to project root
+db_path_relative = env_vars.get('DB_PATH', 'data_base/musicplayer.db')
+DB_PATH = os.path.join(str(_PROJECT_ROOT), db_path_relative)
 
 try:
     from yt_dlp import YoutubeDL

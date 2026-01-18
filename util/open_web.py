@@ -4,8 +4,8 @@ import webbrowser
 import shutil
 
 def open():
-    HTML_FILE = "spotify_music_player.html"  # change if needed
-
+    HTML_FILE = os.path.join(os.path.dirname(__file__), "..", "spotify_music_player.html")  # change if needed
+    print(f"Opening HTML file: {HTML_FILE}")
     def fail(msg):
         print(f"❌ {msg}")
         sys.exit(1)

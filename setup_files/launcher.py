@@ -1,7 +1,9 @@
 import os
 import time
 import logging
-import sys
+import sys, os
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from music_server_files.music_cli import start_server_in_background, stop_server_in_background, server_check
 from util.open_web import open
@@ -16,7 +18,7 @@ LOG_FILE = os.path.join(LOG_DIR, "launcher.log")
 PID_FILE = os.path.join(ROOT, "music_server.pid")
 APP_URL = env_vars.get("MUSIC_SERVER_URL", "http://localhost:5555")  # Get URL from .env
 
-FRONT_END = "./spotify_music_player.html"
+FRONT_END = "../spotify_music_player.html"
 APP_NAME = "Music Player"
 
 os.makedirs(LOG_DIR, exist_ok=True)
@@ -31,7 +33,8 @@ def start_server():
     logging.info("Starting server")
     stop_server_in_background()
     time.sleep(2)
-    start_server_in_background()  # Make sure to actually start the server
+    start_server_in_background()
+    time.sleep(10)  # Make sure to actually start the server
 
 def stop_server():
     logging.info("Stopping server")

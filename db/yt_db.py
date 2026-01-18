@@ -13,13 +13,17 @@ import json
 import os
 from typing import Optional, Dict
 from dotenv import dotenv_values
-from dotenv import dotenv_values
+from pathlib import Path
 
+# Get project root directory (Music_Player_Local)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# Load environment variables
+env_vars = dotenv_values(os.path.join(PROJECT_ROOT, ".env"))
 
-
-env_vars = dotenv_values(".env")
-DB_PATH = env_vars.get("DB_PATH")
+# Build DB_PATH relative to project root
+db_path_relative = env_vars.get('DB_PATH', 'data_base/musicplayer.db')
+DB_PATH = os.path.join(PROJECT_ROOT, db_path_relative)
 
 
 

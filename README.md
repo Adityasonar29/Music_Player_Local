@@ -1,4 +1,3 @@
-Understood.
 # 🎵 Music Player — Local Media & YouTube Integration
 
 A **fully local music and video player** with **YouTube download support**, **playlist management**, a **command-line interface**, and a **Spotify-style web UI**.
